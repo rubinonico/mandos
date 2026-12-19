@@ -31,7 +31,8 @@ and a number nobody can check is decoration.
   build. Quoting a millisecond figure from one machine would be a guess dressed
   as a specification.
 - **No model quality claim.** There is no model in the default path.
-- **No security review.** One author, no audit, no penetration test.
+- **No security review.** One author, no audit, no penetration test. The
+  Apache 2.0 licence carries no warranty; you own the consequences of running it.
 - **No compliance posture.** No retention policy, access log, audit trail, or
   business-associate agreement. If you index regulated data, that is your
   control to build, not this tool's.

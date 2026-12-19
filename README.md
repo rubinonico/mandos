@@ -78,4 +78,8 @@ The graph and vector layers are optional. The retrieval path needs neither.
 
 ## Licence
 
-MIT. No warranty. See [`LICENSE`](LICENSE).
+Apache License 2.0. Permissive, with an explicit patent grant. No warranty.
+
+If you redistribute this or a modified version, keep [`LICENSE`](LICENSE) and
+[`NOTICE`](NOTICE) with it. See [`CLAIMS.md`](CLAIMS.md) for what is and is not
+claimed about the software.
