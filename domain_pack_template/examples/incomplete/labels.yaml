@@ -1,0 +1,6 @@
+# label_mapping is empty on purpose: this is the defect that silently
+# disables the constraint layer, so the validator must catch it.
+entity_types: []
+type_hierarchy: {}
+label_mapping: {}
+declared_types: []

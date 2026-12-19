@@ -1,0 +1,27 @@
+# ── The user's answers live here, outside version control ───────────────
+# install.py writes mandos/config.yaml and the index. If these were tracked,
+# `git pull` would clobber a user's corpus paths and conflict on every update.
+mandos/config.yaml
+index/
+chroma/
+*.db
+*.db-shm
+*.db-wal
+
+# Domain packs a user fills in are theirs. The template and examples ship.
+domain_packs/*
+!domain_packs/.gitkeep
+
+# Evidence records: one line per query, may contain the user's question text.
+data/evidence/
+data/sweep/
+
+# ── Python / OS noise ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,47 @@
+# Mandos Domain Pack — identity.yaml
+# How entities get canonical identifiers (identity resolution).
+# COPY this file to your domain pack and fill in every field.
+
+# === IDENTITY RESOLVER ===
+# The resolver converts entity names to canonical identifiers.
+#   type: "python_function" | "api" | "registry" | null
+#   module: Python module path (if type is python_function).
+#   function: Entry point function name.
+#   description: What the resolver does.
+#   canonical_id_type: The kind of identifier produced.
+#   expected_coverage: Measured or estimated resolution rate.
+#   coverage_source: How coverage was measured.
+identity_resolver:
+  type: null  # TODO: set to your resolver type
+  module: null
+  function: null
+  description: null
+  canonical_id_type: null
+  expected_coverage: null
+  coverage_source: null
+
+# === UNRESOLVED NAME HANDLING ===
+# What happens when the resolver cannot resolve a name?
+#   action: "skip" | "fallback_to_name" | "flag_as_unresolved"
+#   rationale: Why this choice.
+unresolved_names:
+  action: "skip"  # TODO: choose behavior
+  rationale: ""
+
+# === CANONICAL IDENTIFIER ===
+# The "gold standard" identifier for your domain.
+#   type: "InChIKey" | "CAS" | "ISIN" | "CIK" | "LEI" | null
+#   description: What it identifies and why it's canonical.
+#   deterministic: true/false — does the same entity always get the same ID?
+canonical_identifier:
+  type: null
+  description: null
+  deterministic: false
+
+# === SECONDARY IDENTIFIERS ===
+# Other identifiers that can be mapped to canonical ones.
+#   - type: "SMILES"
+#     resolver: null  # which resolver handles this
+#     coverage: null
+secondary_identifiers:
+  []

@@ -1,0 +1,6 @@
+relations: []
+mutual_exclusivity:
+  groups: []
+directional_constraints:
+  fixed_direction: []
+  bidirectional: []

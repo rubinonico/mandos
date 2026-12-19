@@ -1,0 +1,60 @@
+# Mandos Domain Pack — labels.yaml
+# Entity types the extractor may emit.
+# COPY this file to your domain pack and fill in every field.
+
+# === EXTRACTOR OUTPUT LABELS ===
+# The entity types your graph extractor (GLiNER-Relex, LLM, etc.) can produce.
+#   type: The label string the extractor emits.
+#   description: What it means in plain language.
+#   example: A real example of an entity with this type.
+entity_types:
+  # TODO: add your extractor's entity type labels here
+  #- type: "substance"
+  #  description: "A chemical substance or molecular entity"
+  #  example: "MDMA"
+  []
+
+# === ENTITY TYPE HIERARCHY ===
+# Optional: parent-child relationships between types.
+# Used for broader/narrower matching in queries.
+type_hierarchy:
+  {}  # TODO: add is-a relationships if applicable
+
+# === LABEL MAPPING ===
+# CRITICAL (MEASURED): The extractor's output labels and the ontology's declared
+# types are DIFFERENT vocabularies. Without this mapping, the constraint layer
+# enforces 0 edges — measured on the chemistry blind sample.
+#
+# Format: extractor_label: [declared_type1, declared_type2, ...]
+# A label may map to multiple declared types; the first one wins for constraints.
+# If an extractor label has no mapping, it is passed through unconstrained.
+#
+# Example: the extractor emits its own label vocabulary, and it does not match
+# your ontology's declared types, so every label needs a row here:
+#   "reaction": ["reaction"]
+#   "substance": ["substance"]
+#   "reagent": ["reagent"]
+#   "catalyst": ["catalyst"]
+#   "tool": ["tool"]
+#   "instrument": ["instrument"]
+#   "apparatus": ["apparatus"]
+#   "solvent": ["solvent"]
+#   "model": ["model"]
+#   "project": ["project"]
+#   "organism": ["organism"]
+#   "" : ["substance"]     # empty-label entities default to substance
+#   "person": ["person"]
+#   "org": ["org"]
+#   "paper": ["paper"]
+#   "venue": ["venue"]
+#   "dataset": ["dataset"]
+#   "metric": ["metric"]
+label_mapping:
+  {}  # TODO: map your extractor labels to declared ontology types
+
+# === DECLARED ONTOLOGY TYPES (used by constraint layer) ===
+# The full vocabulary that can appear in valid_heads/valid_tails
+# The constraint layer checks: is the head's type in valid_heads for this relation?
+declared_types:
+  # TODO: list all valid entity types for your domain
+  []

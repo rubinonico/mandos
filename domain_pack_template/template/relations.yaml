@@ -1,0 +1,48 @@
+# Mandos Domain Pack — relations.yaml
+# Relation types the graph may contain, with domain/range constraints.
+# COPY this file to your domain pack and fill in every field.
+
+# === RELATION TYPES ===
+# Each relation has:
+#   label: The relation name as emitted by the extractor (lowercase).
+#   display_name: Human-readable name.
+#   description: What this relation means.
+#   valid_heads: Array of entity types valid as the subject (head).
+#   valid_tails: Array of entity types valid as the object (tail).
+#   mutually_exclusive_with: If set, edges with this relation cannot coexist
+#     with another relation on the same entity pair.
+#   directionally_constrained: true/false — is the head→tail direction fixed?
+#   rationale: Why this constraint exists (cite measured evidence).
+relations:
+  # TODO: add your domain's relation types
+  #- label: "produces"
+  #  display_name: "Produces"
+  #  description: "Entity A produces B through a reaction or process"
+  #  valid_heads: ["reaction", "technique", "substance"]
+  #  valid_tails: ["substance", "molecular entity"]
+  #  mutually_exclusive_with: []
+  #  directionally_constrained: true
+  #  rationale: "dominant error class is apparatus/solvent as subject"
+
+# === MUTUAL EXCLUSIVITY GROUPS ===
+# Relations that cannot appear together on the same (head, tail) pair.
+# Example: "produces" and "yields" are synonyms in chemistry — they should
+# not co-occur.
+mutual_exclusivity:
+  groups: []
+  # e.g.:
+  # - ["produces", "yields"]
+  # - ["hedges", "outperforms"]
+
+# === DIRECTIONAL CONSTRAINTS ===
+# Some relations are symmetric or may appear reversed.
+# This section declares which relations have a fixed direction.
+directional_constraints:
+  fixed_direction: []
+  # e.g.:
+  # - "produces"
+  # - "catalyzes"
+  # - "uses"
+  bidirectional: []
+  # e.g.:
+  # - "correlated with"

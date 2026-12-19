@@ -1,0 +1,11 @@
+domain: null
+library: null
+adapter_config:
+  adapter: null
+  identity_resolver: null
+  ontology: []
+patterns: []
+fallback:
+  llm_classifier: false
+  llm_gate: "MANDOS_LLM_ROUTER"
+  default_domain: "general"

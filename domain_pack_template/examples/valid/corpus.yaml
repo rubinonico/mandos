@@ -1,0 +1,15 @@
+# Example domain pack — complete. `setup_check.py` should exit 0 on this one.
+library: demo
+label: Demo corpus — fictional grants-office policies, procedures and forms
+roots:
+  - "../../../examples/demo-corpus"
+include_ext:
+  - ".md"
+  - ".txt"
+exclude_dirs: []
+min_file_kb: 0.5
+ownership:
+  owner: "self"
+  owner_script: null
+docs: 12
+include_paths: []

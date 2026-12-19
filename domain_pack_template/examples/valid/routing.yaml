@@ -1,0 +1,23 @@
+domain: "demo"
+library: "demo"
+
+adapter_config:
+  adapter: null
+  identity_resolver: null
+  ontology: []
+
+patterns:
+  - name: "definition_request"
+    pattern: "(?i)\\b(what\\s+is|what's|what\\s+does\\s+.{1,40}\\s+mean|define|remind\\s+me)\\b"
+    priority: 10
+  - name: "next_action_request"
+    pattern: "(?i)\\b(what\\s+do\\s+(i|we)\\s+do(\\s+with)?|where\\s+do\\s+(i|we)\\s+(put|go|enter|send|file)|how\\s+do\\s+(i|we))\\b"
+    priority: 20
+  - name: "ownership_request"
+    pattern: "(?i)\\b(who\\s+(approves|signs|owns|do\\s+i\\s+ask|handles)|escalate)\\b"
+    priority: 30
+
+fallback:
+  llm_classifier: false
+  llm_gate: "MANDOS_LLM_ROUTER"
+  default_domain: "demo"

@@ -1,0 +1,51 @@
+# Mandos Domain Pack — ontology.yaml
+# Authority ontology sources: OWL files, IRIs, licences.
+# COPY this file to your domain pack and fill in every field.
+
+# === ONTOLOGY FILES ===
+# Each entry describes one OWL file to load.
+#   label: Short name.
+#   path: Relative or absolute path to the OWL file.
+#   url: Source URL (OBO Foundry PURL or equivalent).
+#   required: If true, loader errors on missing file.
+#   size_on_disk: Approximate size (for awareness).
+#   loaded_offline: true/false — loaded from local disk, not fetched at runtime.
+#   deferred: true/false — if true, this ontology is deliberately not loaded.
+ontology_files:
+  # TODO: add your domain's ontology files
+  #- label: "RXNO"
+  #  path: "data/ontologies/rxno.owl"
+  #  url: "http://purl.obolibrary.org/obo/rxno.owl"
+  #  required: true
+  #  size_on_disk: "1.7 MB"
+  #  loaded_offline: true
+  #  deferred: false
+
+# === DEFERRED ONTOLOGIES ===
+# Ontologies that are deliberately not loaded (too large, not on critical path).
+# Each should explain why.
+deferred_ontologies:
+  {}  # TODO: add any deferred ontologies
+
+# === DECLARED CONSTRAINTS ===
+# Hand-authored constraint rows that supplement or override ontology-sourced
+# constraints. These are justified by measured error classes, not borrowed
+# authority.
+#
+# The chemistry pack demonstrates: every relation in the corpus vocabulary
+# (produces, yields, uses, catalyzes, performed with) is DECLARED because
+# RXNO/MOP do not define domain/range for these relation labels.
+declared_constraints:
+  {}  # TODO: add any declared constraints
+
+# === ONTOLOGY MAPPING ===
+# Maps extractor relation labels to ontology property IRIs for provenance.
+# Example:
+#   "produces": "http://purl.obolibrary.org/obo/RXNO_0000423"
+relation_to_ontology_property:
+  {}  # TODO: add mappings for each relation that has an ontology equivalent
+
+# === CLASS HIERARCHY (optional) ===
+# Pre-loaded class hierarchy for reference. The loader adds this at build time.
+# Supply a path to the ontology_index.json cache if available.
+class_hierarchy_cache: null  # TODO: set to path if pre-computed

@@ -1,0 +1,16 @@
+identity_resolver:
+  type: null
+  module: null
+  function: null
+  description: null
+  canonical_id_type: null
+  expected_coverage: null
+  coverage_source: null
+unresolved_names:
+  action: "skip"
+  rationale: ""
+canonical_identifier:
+  type: null
+  description: null
+  deterministic: false
+secondary_identifiers: []

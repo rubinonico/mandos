@@ -1,0 +1,13 @@
+# Example domain pack — deliberately incomplete.
+# `setup_check.py` should exit 1 on this one and name what is missing.
+library: null
+label: null
+roots: []
+include_ext: []
+exclude_dirs: []
+min_file_kb: 0.5
+ownership:
+  owner: "self"
+  owner_script: null
+docs: null
+include_paths: []

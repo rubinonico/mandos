@@ -1,0 +1,19 @@
+identity_resolver:
+  type: "python_function"
+  module: "mandos.titles"
+  function: "slug_for_path"
+  description: "Canonical id = relative path + heading slug, derived at ingest"
+  canonical_id_type: "doc_slug"
+  expected_coverage: "100% of ingested files (derived from the path, no lookup can fail)"
+  coverage_source: "by construction"
+
+unresolved_names:
+  action: "flag_as_unresolved"
+  rationale: "An unresolved term is a missing glossary entry, not noise."
+
+canonical_identifier:
+  type: "doc_slug"
+  description: "relative-path#heading-slug — what the reader is told to open"
+  deterministic: true
+
+secondary_identifiers: []

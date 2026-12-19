@@ -1,0 +1,21 @@
+# Mandos — consolidated dependency list, PINNED (T6).
+# Derived 2026-10-18 by inspecting actual imports; every pin = the installed version
+# measured on 2026-10-18. No bare `>=`. Install:  pip install -r requirements.txt
+# The install path (install.py) works with NO network: it does not require kuzu,
+# gliner, torch, or a model download — those are the OPTIONAL graph/reasoner layer.
+
+# --- Core: retrieval + citation engine (all environments) ---
+pymupdf==1.28.0                 # PDF text extraction (mandos_init readers)
+PyYAML==6.0.3                   # config.yaml / criteria.yaml / domain packs
+python-docx==1.2.0              # DOCX extraction (mandos_init readers)
+python-pptx==1.0.2              # PPTX extraction (mandos_init readers)
+openpyxl==3.1.5                 # XLSX extraction (mandos_init readers)
+
+# --- Optional: graph pipeline (ONLY if the graph/relation layer is wanted) ---
+# Not required by install.py or the retrieval engine. Install manually when needed.
+# kuzu==0.11.3                  # embedded graph DB (mandos/graph)
+# gliner==0.2.29                # entity+relation extraction (mandos/prototype)
+# torch==2.13.0+cu130           # gliner transitive; CPU: torch==2.13.0
+# huggingface_hub==1.31.0
+# transformers==5.15.0
+# safetensors==0.8.0

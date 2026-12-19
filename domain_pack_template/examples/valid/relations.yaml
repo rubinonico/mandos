@@ -1,0 +1,44 @@
+relations:
+  - label: "defines"
+    display_name: "Defines"
+    description: "A term states what a form, role or deadline means"
+    valid_heads: ["term", "policy"]
+    valid_tails: ["term", "form", "deadline", "role"]
+    mutually_exclusive_with: []
+    directionally_constrained: true
+    rationale: "The dominant reader question is a definition request; the reverse edge is useless"
+  - label: "requires"
+    display_name: "Requires"
+    description: "A procedure requires a form, role or threshold"
+    valid_heads: ["procedure", "policy"]
+    valid_tails: ["form", "role", "deadline"]
+    mutually_exclusive_with: []
+    directionally_constrained: true
+    rationale: "This is the 'what do I do with it' answer"
+  - label: "owned_by"
+    display_name: "Owned by"
+    description: "A procedure or exception is owned by a role"
+    valid_heads: ["procedure", "exception"]
+    valid_tails: ["role"]
+    mutually_exclusive_with: []
+    directionally_constrained: true
+    rationale: "Answers 'who do I ask' without a model call"
+  - label: "excluded_by"
+    display_name: "Excluded by"
+    description: "A procedure does not apply because of a stated exception"
+    valid_heads: ["procedure", "policy"]
+    valid_tails: ["exception"]
+    mutually_exclusive_with: []
+    directionally_constrained: true
+    rationale: "Exceptions are where wrong answers get taught"
+
+mutual_exclusivity:
+  groups: []
+
+directional_constraints:
+  fixed_direction:
+    - "defines"
+    - "requires"
+    - "owned_by"
+    - "excluded_by"
+  bidirectional: []

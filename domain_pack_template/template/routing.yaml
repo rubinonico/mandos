@@ -1,0 +1,40 @@
+# Mandos Domain Pack — routing.yaml
+# Deterministic regex patterns that route a question to this domain.
+# COPY this file to your domain pack and fill in every field.
+
+# === DOMAIN ===
+# The domain identifier. Must match the domain name used in domain_router.py.
+domain: null  # TODO: set to your domain name (e.g., "chemistry", "quant", "tax")
+
+# === LIBRARY ===
+# The BM25 library to search when this domain is matched.
+library: null  # TODO: set to your library name (e.g., "chem", "projects", "vault")
+
+# === ADAPTER CONFIG ===
+# Configuration object passed to the graph adapter.
+adapter_config:
+  adapter: null    # TODO: your adapter name
+  identity_resolver: null  # TODO: e.g., "opsin" or null
+  ontology: []    # TODO: list of ontology names to load
+
+# === DETERMINISTIC PATTERNS ===
+# Ordered list of regex patterns. First match wins.
+# Each entry:
+#   name: Human-readable pattern name.
+#   pattern: Python regex (as a string — must compile).
+#   priority: Lower number = higher priority (optional, default 100).
+patterns:
+  # TODO: add your domain's regex patterns
+  # - name: "inchi_prefix"
+  #   pattern: "InChI\\s*="
+  #   priority: 10
+
+# === FALLBACK ===
+# What happens when no deterministic pattern matches.
+#   llm_classifier: true/false — allow LLM fallback?
+#   llm_gate: environment variable that enables the LLM fallback.
+#   default_domain: Where to route if all else fails.
+fallback:
+  llm_classifier: false
+  llm_gate: "MANDOS_LLM_ROUTER"
+  default_domain: "general"

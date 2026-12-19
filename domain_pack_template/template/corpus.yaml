@@ -1,0 +1,61 @@
+# Mandos Domain Pack — corpus.yaml
+# Document corpus configuration for Mandos ingestion.
+# COPY this file to your domain pack and fill in every field.
+
+# === LIBRARY NAME ===
+# Single-word identifier for this corpus. Used as the BM25 index name.
+library: null  # TODO: set to your library name
+
+# === LABEL ===
+# Human-readable description of what this library contains.
+label: null  # TODO: describe your corpus
+
+# === ROOTS ===
+# List of root directories to crawl for documents.
+roots:
+  []  # TODO: add root directory paths
+
+# === INCLUDE EXTENSIONS ===
+# File extensions to index.
+include_ext:
+  []  # TODO: add extensions like [".md", ".pdf", ".txt", ".docx"]
+
+# === EXCLUDE DIRS ===
+# Directory names/paths to exclude (relative to roots).
+# IMPORTANT: never exclude by bare directory name — measured lesson:
+# `Archive` at any depth matched a live spec folder and silently dropped
+# 32.5 KB of real content from the index. Exclude by relative path.
+exclude_dirs:
+  []  # TODO: add directories to exclude
+
+# === MIN FILE SIZE (KB) ===
+# Files smaller than this threshold are skipped. Default 0.5 KB.
+# Lower for directories with real content in small files (e.g., case stubs).
+min_file_kb: 0.5  # TODO: adjust if your domain has small but meaningful files
+
+# === LIBRARY OWNERSHIP ===
+# Who owns the ingest for this library?
+#   owner: "self" | "external"
+#   owner_script: If external, the script that owns the library.
+#   note: Any caveats about ownership.
+#
+# CRITICAL — SINGLE-WRITER RULE (measured, from mandos_domains.json):
+#   A library that a real, working ingest script owns MUST NOT also be listed
+#   under the main `libraries` block: the bulk ingest indexes EVERY entry there,
+#   and a scheduled run would take over that library's database from its owner.
+#   Externally-owned libraries go under `_externally_owned_libraries`.
+#
+#   In mandos_domains.json, the `_externally_owned_libraries` section is where you
+#   register a library that another process (a scheduled rebuild, a sync job)
+#   manages.
+ownership:
+  owner: "self"  # "self" or "external"
+  owner_script: null  # if external, the script path
+
+# === DOCUMENT COUNT (optional) ===
+# For documentation/reference. The actual count is measured at ingest time.
+docs: null
+
+# === INCLUDE PATHS (optional) ===
+# Alternative to exclude_dirs: specify exact paths to include.
+include_paths: []

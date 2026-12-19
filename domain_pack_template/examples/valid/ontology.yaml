@@ -1,0 +1,15 @@
+# No external ontology is required for this pack. The constraints that matter
+# are declared from observed error classes, not borrowed from an OWL file.
+ontology_files: []
+deferred_ontologies: {}
+declared_constraints:
+  defines:
+    valid_heads: ["term", "policy"]
+    valid_tails: ["term", "form", "deadline", "role"]
+    rationale: "A form cannot define a role"
+  requires:
+    valid_heads: ["procedure", "policy"]
+    valid_tails: ["form", "role", "deadline"]
+    rationale: "The common extraction error is a form 'requiring' a procedure"
+relation_to_ontology_property: {}
+class_hierarchy_cache: null

@@ -1,0 +1,56 @@
+# Entity types the extractor may emit for this pack.
+entity_types:
+  - type: "term"
+    description: "A word the reader may not be able to define"
+    example: "encumbrance"
+  - type: "policy"
+    description: "A rule issued by someone other than the reader"
+    example: "travel policy"
+  - type: "procedure"
+    description: "A step-by-step way of doing the work"
+    example: "monthly close"
+  - type: "form"
+    description: "A document that gets filled in or filed"
+    example: "purchase request"
+  - type: "deadline"
+    description: "A time limit with a stated consequence"
+    example: "fifth business day"
+  - type: "role"
+    description: "Who owns a step or approves an exception"
+    example: "controller"
+  - type: "exception"
+    description: "A documented case where the rule does not apply"
+    example: "utility bill"
+
+type_hierarchy:
+  term: []
+  policy: []
+  procedure: []
+  form: []
+  deadline: []
+  role: []
+  exception: []
+
+# Extractor label -> declared ontology type. Without this the constraint layer
+# enforces nothing at all (measured on a blind sample: 0 of 116 edges).
+label_mapping:
+  "term": ["term"]
+  "policy": ["policy"]
+  "rule": ["policy"]
+  "procedure": ["procedure"]
+  "step": ["procedure"]
+  "form": ["form"]
+  "deadline": ["deadline"]
+  "role": ["role"]
+  "person": ["role"]
+  "exception": ["exception"]
+  "": ["term"]
+
+declared_types:
+  - term
+  - policy
+  - procedure
+  - form
+  - deadline
+  - role
+  - exception
